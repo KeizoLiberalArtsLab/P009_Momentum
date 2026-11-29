@@ -1,0 +1,3 @@
+import assert from 'node:assert/strict';import{collide}from'./physics.js';
+for(const m1 of [.1,1,5])for(const m2 of [.1,2,5])for(const u1 of [-5,0,5])for(const u2 of [-5,0,5])for(const e of [0,1]){const r=collide(m1,m2,u1,u2,e);assert.ok(Math.abs(r.after[0]+r.after[1]-r.total)<1e-10);assert.ok(Math.abs((r.v2-r.v1)-e*(u1-u2))<1e-10);if(e===1)assert.ok(Math.abs(m1*u1*u1+m2*u2*u2-m1*r.v1*r.v1-m2*r.v2*r.v2)<1e-9);}
+assert.equal(collide(1,1,2,0).v1,0);assert.equal(collide(1,1,2,0).v2,2);assert.throws(()=>collide(0,1,2,0));console.log('Momentum, restitution, elastic energy and equal-mass velocity exchange passed.');
